@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; for cmd in node python3 jq; do command -v \"$cmd\" >/dev/null 2>&1 || { echo \"Missing required tool: $cmd\" >&2; exit 1; }; done; node --check gestionar_usuarios.js",
+  "terminals": [
+    {
+      "name": "portal",
+      "command": "python3 -m http.server 8000"
+    }
+  ]
+}
